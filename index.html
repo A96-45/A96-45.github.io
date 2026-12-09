@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kelly Melchris — Information Technology &amp; Cloud Computing</title>
+<meta name="description" content="Kelly Melchris is an aspiring Rust systems engineer focused on cloud and networking infrastructure.">
+<meta name="theme-color" content="#0a0d0c">
+<title>Kelly Melchris — Rust Systems Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Geist+Mono:wght@300;400;500&family=Lora:ital@0;1&display=swap" rel="stylesheet">
 <style>
 /* ─────────────────────────────────────────
@@ -935,394 +938,188 @@ footer em { color: var(--teal); font-style: normal; }
   .hero-stats { flex-direction: column; gap: 24px; }
   .stat + .stat { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 24px; }
 }
+
+
+/* FOCUS & LEARNING SECTIONS */
+#focus { background: var(--bg-2); }
+.focus-intro { max-width: 620px; color: var(--mid); font-size: 16px; line-height: 1.8; margin-top: -30px; margin-bottom: 42px; }
+.focus-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.focus-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 30px; position: relative; overflow: hidden; transition: border-color .3s, transform .3s var(--ease); }
+.focus-card:hover { border-color: var(--teal-dim); transform: translateY(-4px); }
+.focus-card::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at top left, var(--teal-glow), transparent 65%); opacity: 0; transition: opacity .4s; pointer-events: none; }
+.focus-card:hover::after { opacity: 1; }
+.focus-card h3 { font: 600 18px var(--ff-head); color: var(--white); margin: 15px 0 10px; position: relative; z-index: 1; }
+.focus-card p { color: var(--mid); font-size: 14px; line-height: 1.75; position: relative; z-index: 1; }
+.focus-card .skill-tags { margin-top: 18px; }
+.focus-card .skill-icon { position: relative; z-index: 1; }
+.learning-note { max-width: 760px; background: var(--surface); border: 1px solid var(--border); border-left: 2px solid var(--teal); border-radius: 12px; padding: 26px 30px; color: var(--mid); font-size: 15px; line-height: 1.8; }
+.learning-note strong { color: var(--white); font-weight: 500; }
+.hero-caption { font-family: var(--ff-mono); color: var(--muted); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin-top: 16px; }
+@media (max-width: 860px) { .focus-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .r { opacity: 1; transform: none; }
+}
 </style>
 </head>
 <body>
-
-<!-- NAV -->
-<nav id="nav">
+<nav id="nav" aria-label="Main navigation">
   <a href="#hero" class="nav-logo">Kelly<em>.</em></a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#timeline">Timeline</a></li>
-    <li><a href="#contact" class="nav-hire">Hire me</a></li>
+    <li><a href="#focus">Focus</a></li>
+    <li><a href="#learning">Learning</a></li>
+    <li><a class="nav-hire" href="#contact">Connect ↗</a></li>
   </ul>
 </nav>
 
-<!-- ═══════════ HERO ═══════════ -->
 <section id="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-lines"></div>
+  <div class="hero-glow"></div><div class="hero-lines"></div>
   <div class="wrap hero-inner">
-    <div class="hero-kicker">
-      <span class="pulse-ring"></span>
-      Open to internships &amp; collaborations
-    </div>
-    <h1 class="hero-name">
-      Kelly
-      <span class="hero-name-line2">Melchris</span>
-    </h1>
-    <p class="hero-role">
-      <strong>Information Technology student</strong> focused on cloud computing, data systems, and practical technology.
-    </p>
-    <p class="hero-bio">
-      Third-year BSc. Information Technology student at Machakos University, specializing in Cloud Computing and Information Security. Currently completing the ALX Africa Data Engineering program.
-    </p>
+    <div class="hero-kicker"><span class="pulse-ring"></span> At the beginning of a systems engineering journey</div>
+    <h1 class="hero-name">Kelly<span class="hero-name-line2">Melchris.</span></h1>
+    <p class="hero-role"><strong>Rust Systems Engineer</strong> · Cloud &amp; Networking Infrastructure</p>
+    <p class="hero-bio">I am working towards becoming a systems engineer, with a growing focus on Rust, Linux, computer networking, and the infrastructure that keeps software running.</p>
     <div class="hero-actions">
-      <a href="#projects" class="btn btn-fill">
-        See my work
-        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      <a href="#about" class="btn btn-fill">Get to know me <span>↘</span></a>
+      <a href="https://github.com/A96-45" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub ↗</a>
     </div>
+    <div class="hero-caption">Understanding systems · Building foundations · Learning by doing</div>
     <div class="hero-stats">
-      <div class="stat">
-        <div class="stat-n">2<span>×</span></div>
-        <div class="stat-l">Hackathon wins</div>
-      </div>
-      <div class="stat">
-        <div class="stat-n">14<span>mo</span></div>
-        <div class="stat-l">ALX Data Engineering</div>
-      </div>
-      <div class="stat">
-        <div class="stat-n">3<span>rd</span></div>
-        <div class="stat-l">Year — BSc. IT</div>
-      </div>
+      <div class="stat"><div class="stat-n">01<span>.</span></div><div class="stat-l">Rust &amp; systems programming</div></div>
+      <div class="stat"><div class="stat-n">02<span>.</span></div><div class="stat-l">Cloud &amp; infrastructure</div></div>
+      <div class="stat"><div class="stat-n">03<span>.</span></div><div class="stat-l">Networking fundamentals</div></div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ ABOUT ═══════════ -->
 <section id="about">
   <div class="wrap">
+    <div class="eyebrow r">A little about me</div>
+    <h2 class="section-title r">Moving closer<br>to the machine.</h2>
     <div class="about-grid">
-
-      <div class="about-card r">
+      <aside class="about-card r">
         <div class="avatar-ring">KM</div>
         <div class="about-card-name">Kelly Melchris</div>
-        <div class="about-card-role">Aspiring Data Engineer</div>
-        <div class="about-card-row">
-          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          Nairobi, Kenya
-        </div>
-        <div class="about-card-row">
-          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.07 9.81 2 2 0 015 7.07h3a2 2 0 012 1.72 13 13 0 00.7 2.81 2 2 0 01-.45 2.11L9.09 14.91a16 16 0 006 6"/></svg>
-          +254 758 937 974
-        </div>
-        <div class="about-card-row">
-          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
-          kellymelchris350@gmail.com
-        </div>
-        <div class="about-card-row">
-          <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-          github.com/A96-45
-        </div>
-        <div class="about-status">
-          <span class="about-status-dot"></span>
-          Open to opportunities
-        </div>
-      </div>
-
-      <div class="about-text-block">
-        <div class="eyebrow r">About me</div>
-        <h2 class="section-title r" style="margin-bottom:32px;">Building real systems, not just studying them.</h2>
-        <p class="r" data-d="1">
-          I'm a <strong>third-year BSc. Information Technology student</strong> at Machakos University, specializing in Cloud Computing and Information Security. Alongside my degree, I'm completing the <em>ALX Africa 14-month Data Engineering Program</em> (expected 2027).
-        </p>
-        <p class="r" data-d="2">
-          Hackathons have helped me apply technical skills in practical, team-based settings. In 2025, I contributed to backend development and data flow design for <strong>Project Skola</strong>, an ed-tech platform supporting learning accessibility for Kenyan students, earning <em>1st place at the Machakos University Hackathon</em>.
-        </p>
-        <p class="r" data-d="3">
-          I work with Python and Bash for automation practice and bring strong analytical reasoning, research, accuracy checking, structured evaluation, and documentation skills. I’m comfortable working with detailed guidelines and reviewing text, audio, video, and data against defined criteria.
-        </p>
-        <div class="chip-row r" data-d="4">
-          <span class="chip">Cloud Computing</span>
-          <span class="chip">Data Pipelines</span>
-          <span class="chip">Information Security</span>
-          <span class="chip">Backend Development</span>
-          <span class="chip">AI &amp; Data Evaluation</span>
-          <span class="chip">Quality Assurance</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════ SKILLS ═══════════ -->
-<section id="skills">
-  <div class="wrap">
-    <div class="eyebrow r">Skills</div>
-    <h2 class="section-title r">Technical skills &amp; professional strengths</h2>
-    <div class="skills-grid">
-      <div class="skill-card r" data-d="1">
-        <div class="skill-card-head">
-          <div class="skill-icon">⌨️</div>
-          <div class="skill-card-title">Core Technical Skills</div>
-        </div>
-        <div class="skill-tags">
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">SQL</span>
-          <span class="skill-tag">Bash</span>
-          <span class="skill-tag">Linux</span>
-          <span class="skill-tag">Git</span>
-          <span class="skill-tag">Docker</span>
-          <span class="skill-tag">Kubernetes</span>
-          <span class="skill-tag">AWS</span>
-          <span class="skill-tag">Database Management</span>
-          <span class="skill-tag">Cisco Packet Tracer</span>
-        </div>
-      </div>
-
-      <div class="skill-card r" data-d="2">
-        <div class="skill-card-head">
-          <div class="skill-icon">🔎</div>
-          <div class="skill-card-title">Data Quality &amp; Evaluation</div>
-        </div>
-        <div class="skill-tags">
-          <span class="skill-tag">Data Annotation &amp; Labeling</span>
-          <span class="skill-tag">AI Response Ranking</span>
-          <span class="skill-tag">Quality Assessment</span>
-          <span class="skill-tag">Relevance Evaluation</span>
-          <span class="skill-tag">Annotation Quality Assurance</span>
-          <span class="skill-tag">Data Validation</span>
-          <span class="skill-tag">Quality Control</span>
-          <span class="skill-tag">Fact-Checking</span>
-          <span class="skill-tag">Accuracy Validation</span>
-        </div>
-      </div>
-
-      <div class="skill-card r" data-d="3">
-        <div class="skill-card-head">
-          <div class="skill-icon">🧭</div>
-          <div class="skill-card-title">Content &amp; Multimedia Review</div>
-        </div>
-        <div class="skill-tags">
-          <span class="skill-tag">Content Moderation</span>
-          <span class="skill-tag">Content Classification</span>
-          <span class="skill-tag">Text Evaluation</span>
-          <span class="skill-tag">Audio Evaluation</span>
-          <span class="skill-tag">Video Evaluation</span>
-          <span class="skill-tag">Guideline Interpretation</span>
-          <span class="skill-tag">Policy Interpretation</span>
-        </div>
-      </div>
-
-      <div class="skill-card r" data-d="4">
-        <div class="skill-card-head">
-          <div class="skill-icon">🤖</div>
-          <div class="skill-card-title">AI Training &amp; Analytical Skills</div>
-        </div>
-        <div class="skill-tags">
-          <span class="skill-tag">AI Model Training</span>
-          <span class="skill-tag">AI Model Evaluation</span>
-          <span class="skill-tag">Reinforcement Learning from Human Feedback (RLHF)</span>
-          <span class="skill-tag">Prompt Engineering</span>
-          <span class="skill-tag">Analytical Reasoning</span>
-          <span class="skill-tag">Research</span>
-          <span class="skill-tag">Pattern Recognition</span>
-        </div>
-      </div>
-
-      <div class="skill-card r" data-d="1">
-        <div class="skill-card-head">
-          <div class="skill-icon">📝</div>
-          <div class="skill-card-title">Communication &amp; Documentation</div>
-        </div>
-        <div class="skill-tags">
-          <span class="skill-tag">Report Writing</span>
-          <span class="skill-tag">Documentation</span>
-          <span class="skill-tag">Clear Written Communication</span>
-          <span class="skill-tag">Instruction Following</span>
-          <span class="skill-tag">Attention to Detail</span>
-          <span class="skill-tag">Data Pipelines</span>
-          <span class="skill-tag">Cloud Security</span>
-          <span class="skill-tag">AI Automation</span>
-        </div>
-      </div>
-
-      <div class="skill-card r" data-d="2">
-        <div class="skill-card-head">
-          <div class="skill-icon">🌐</div>
-          <div class="skill-card-title">Languages</div>
-        </div>
-        <div class="skill-tags">
-          <span class="skill-tag">English — Fluent</span>
-          <span class="skill-tag">Kiswahili — Native</span>
+        <div class="about-card-role">Aspiring Rust Systems Engineer</div>
+        <div class="about-card-row"><span>⌘</span> Machakos University</div>
+        <div class="about-card-row"><span>⌁</span> Cloud Computing &amp; Information Security</div>
+        <div class="about-card-row"><span>◎</span> Nairobi, Kenya</div>
+        <div class="about-status"><span class="about-status-dot"></span> Currently learning</div>
+      </aside>
+      <div class="about-text-block r" data-d="1">
+        <p>I am a student at <strong>Machakos University</strong>, studying Cloud Computing and Information Security. I am now directing my learning towards <em>systems engineering</em>, with a particular interest in cloud and networking infrastructure.</p>
+        <p>I want to understand what happens underneath the applications people use: how operating systems manage resources, how computers communicate, how services run across networks, and how reliable infrastructure is built and maintained.</p>
+        <p><strong>Rust is where I am starting.</strong> Its approach to memory safety, performance, and systems-level programming makes it a language I want to understand deeply rather than just use at surface level.</p>
+        <p>I am still at the beginning of this path. I am not presenting myself as an experienced systems engineer. This portfolio reflects the direction I am pursuing, the foundations I am working to build, and the areas I intend to grow into through consistent practical learning.</p>
+        <div class="chip-row">
+          <span class="chip">Rust</span><span class="chip">Linux</span><span class="chip">Networking</span><span class="chip">Cloud Infrastructure</span><span class="chip">Systems Engineering</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ PROJECTS ═══════════ -->
-<section id="projects">
+<section id="focus">
   <div class="wrap">
-    <div class="eyebrow r">Projects</div>
-    <h2 class="section-title r">Things I've shipped</h2>
-    <div class="projects-list">
-
-      <div class="project-row r" data-d="1">
-        <div>
-          <div class="project-num">01</div>
-          <div class="project-name">Project Skola</div>
-          <p class="project-desc">Ed-tech platform improving learning accessibility for Kenyan students. Led backend development and data flow design end-to-end, then presented to a panel of judges.</p>
-          <div class="project-stack">
-            <span class="p-tag">Python</span>
-            <span class="p-tag">Backend</span>
-            <span class="p-tag">Data Flow Design</span>
-            <span class="p-tag">Ed-Tech</span>
-          </div>
-        </div>
-        <div class="project-meta">
-          <span class="project-badge badge-gold">🥇 1st Place · 2025</span>
-          <a href="https://github.com/A96-45" target="_blank" class="project-link">GitHub →</a>
-        </div>
-      </div>
-
-      <div class="project-row r" data-d="2">
-        <div>
-          <div class="project-num">02</div>
-          <div class="project-name">Ed-Tech Innovation Challenge</div>
-          <p class="project-desc">Built an educational technology prototype in 24–48 hours with a team. Contributed to technical development and delivered the final pitch to judges at first competitive hackathon.</p>
-          <div class="project-stack">
-            <span class="p-tag">Rapid Prototyping</span>
-            <span class="p-tag">Teamwork</span>
-            <span class="p-tag">Ed-Tech</span>
-          </div>
-        </div>
-        <div class="project-meta">
-          <span class="project-badge badge-silver">🥈 2nd Place · 2024</span>
-          <a href="https://github.com/A96-45" target="_blank" class="project-link">GitHub →</a>
-        </div>
-      </div>
-
-      <div class="project-row r" data-d="3">
-        <div>
-          <div class="project-num">03</div>
-          <div class="project-name">Automation Scripts</div>
-          <p class="project-desc">A growing collection of Python and Bash scripts for file handling, data processing, and task automation. Built as deliberate practice alongside ALX Africa coursework.</p>
-          <div class="project-stack">
-            <span class="p-tag">Python</span>
-            <span class="p-tag">Bash</span>
-            <span class="p-tag">Automation</span>
-            <span class="p-tag">Data Processing</span>
-          </div>
-        </div>
-        <div class="project-meta">
-          <span class="project-badge badge-green">Ongoing</span>
-          <a href="https://github.com/A96-45" target="_blank" class="project-link">GitHub →</a>
-        </div>
-      </div>
-
+    <div class="eyebrow r">Areas of focus</div>
+    <h2 class="section-title r">The foundations<br>I am building.</h2>
+    <p class="focus-intro r">These are the areas guiding my learning. I am developing the fundamentals step by step and do not claim professional proficiency in them yet.</p>
+    <div class="focus-grid">
+      <article class="focus-card r" data-d="1">
+        <div class="skill-icon">⚙</div><h3>Systems Programming</h3>
+        <p>Understanding how software interacts with hardware and operating systems, and how to write efficient, dependable low-level software.</p>
+        <div class="skill-tags"><span class="skill-tag">Rust</span><span class="skill-tag">Memory safety</span><span class="skill-tag">Ownership</span><span class="skill-tag">Concurrency</span><span class="skill-tag">Performance</span></div>
+      </article>
+      <article class="focus-card r" data-d="2">
+        <div class="skill-icon">☁</div><h3>Cloud &amp; Infrastructure</h3>
+        <p>Learning how computing environments are provisioned, configured, connected, automated, and operated reliably.</p>
+        <div class="skill-tags"><span class="skill-tag">Linux</span><span class="skill-tag">Cloud infrastructure</span><span class="skill-tag">Containers</span><span class="skill-tag">Virtualization</span><span class="skill-tag">Automation</span></div>
+      </article>
+      <article class="focus-card r" data-d="1">
+        <div class="skill-icon">⌘</div><h3>Computer Networking</h3>
+        <p>Building a strong understanding of how devices and services communicate, from network fundamentals to network-oriented software.</p>
+        <div class="skill-tags"><span class="skill-tag">TCP/IP</span><span class="skill-tag">Network protocols</span><span class="skill-tag">Routing</span><span class="skill-tag">Sockets</span><span class="skill-tag">Network security</span></div>
+      </article>
+      <article class="focus-card r" data-d="2">
+        <div class="skill-icon">▤</div><h3>Engineering Foundations</h3>
+        <p>Developing the habits and tools needed to investigate problems, understand complex systems, and maintain reliable software.</p>
+        <div class="skill-tags"><span class="skill-tag">Git</span><span class="skill-tag">Bash</span><span class="skill-tag">Debugging</span><span class="skill-tag">Operating systems</span><span class="skill-tag">Distributed systems</span></div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ TIMELINE ═══════════ -->
-<section id="timeline">
+<section id="learning">
   <div class="wrap">
-    <div class="eyebrow r">Timeline</div>
-    <h2 class="section-title r">The journey so far</h2>
+    <div class="eyebrow r">Learning journey</div>
+    <h2 class="section-title r">Starting with<br>the fundamentals.</h2>
     <div class="tl">
-
       <div class="tl-item now r" data-d="1">
-        <div class="tl-date">2026 – 2027 · Active</div>
-        <div class="tl-title">Data Engineering Program</div>
-        <div class="tl-org">ALX Africa · 14-Month Professional Track</div>
-        <p class="tl-body">Currently enrolled in the 14-month professional track, with expected completion in 2027.</p>
+        <div class="tl-date">Current direction</div>
+        <div class="tl-title">Rust and systems programming</div>
+        <div class="tl-org">Core learning focus</div>
+        <p class="tl-body">Beginning with Rust fundamentals, ownership, borrowing, memory safety, and the concepts behind systems-level software.</p>
       </div>
-
-      <div class="tl-item now r" data-d="2">
-        <div class="tl-date">2023 – 2027 · Active</div>
-        <div class="tl-title">BSc. Information Technology</div>
-        <div class="tl-org">Machakos University · Cloud Computing &amp; Information Security</div>
-        <p class="tl-body">Third-year student; expected graduation in 2027. Focus areas include cloud computing and information security.</p>
+      <div class="tl-item r" data-d="2">
+        <div class="tl-date">Building the foundation</div>
+        <div class="tl-title">Linux and operating systems</div>
+        <div class="tl-org">System fundamentals</div>
+        <p class="tl-body">Learning the command line, processes, filesystems, permissions, resource management, and how an operating system works.</p>
       </div>
-
       <div class="tl-item r" data-d="3">
-        <div class="tl-date">2025</div>
-        <div class="tl-title">1st Place — Project Skola</div>
-        <div class="tl-org">Machakos University Hackathon</div>
-        <p class="tl-body">Led backend development and data flow design for an ed-tech platform. Placed 1st out of multiple competing teams.</p>
+        <div class="tl-date">Building the foundation</div>
+        <div class="tl-title">Networking and infrastructure</div>
+        <div class="tl-org">Cloud and network fundamentals</div>
+        <p class="tl-body">Strengthening my understanding of TCP/IP, network architecture, Linux networking, cloud infrastructure, and how distributed services communicate.</p>
       </div>
-
-      <div class="tl-item r" data-d="4">
-        <div class="tl-date">2024</div>
-        <div class="tl-title">2nd Place — Ed-Tech Innovation Challenge</div>
-        <div class="tl-org">University-Level Hackathon · Kenya</div>
-        <p class="tl-body">Designed and built an educational prototype in 48 hours. First competitive hackathon.</p>
-      </div>
-
-      <div class="tl-item r">
-        <div class="tl-date">2024</div>
-        <div class="tl-title">Certificate of Participation</div>
-        <div class="tl-org">Huawei ICT Competition Exams</div>
-        <p class="tl-body">Completed Huawei ICT exams covering cloud computing, networking, and computing fundamentals.</p>
-      </div>
-
     </div>
+    <div class="learning-note r"><strong>This is a work in progress.</strong> I am starting from the fundamentals, learning consistently, and intend to document my growth as my knowledge and practical experience develop.</div>
   </div>
 </section>
 
-<!-- ═══════════ CONTACT ═══════════ -->
 <section id="contact">
   <div class="wrap">
     <div class="contact-hero r">
-      <h2 class="contact-big">Let's build<br><em>something.</em></h2>
-      <p class="contact-sub">Open to internships, collaborations, and interesting projects in data engineering and backend development.</p>
+      <h2 class="contact-big">Let's talk<br><em>systems.</em></h2>
+      <p class="contact-sub">I am open to connecting with Rust developers, systems engineers, and people working in cloud and networking infrastructure.</p>
     </div>
     <div class="contact-cards">
       <a href="mailto:kellymelchris350@gmail.com" class="contact-card r" data-d="1">
-        <div class="contact-card-icon">
-          <svg width="20" height="20" fill="none" stroke="#3de8b0" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
-        </div>
-        <div>
-          <div class="contact-card-label">Email</div>
-          <div class="contact-card-value">kellymelchris350@gmail.com</div>
-        </div>
+        <div class="contact-card-icon"><svg width="20" height="20" fill="none" stroke="#3de8b0" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg></div>
+        <div><div class="contact-card-label">Email</div><div class="contact-card-value">kellymelchris350@gmail.com</div></div>
       </a>
-      <a href="https://github.com/A96-45" target="_blank" class="contact-card r" data-d="2">
-        <div class="contact-card-icon">
-          <svg width="20" height="20" fill="#3de8b0" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-        </div>
-        <div>
-          <div class="contact-card-label">GitHub</div>
-          <div class="contact-card-value">github.com/A96-45</div>
-        </div>
+      <a href="https://github.com/A96-45" target="_blank" rel="noopener noreferrer" class="contact-card r" data-d="2">
+        <div class="contact-card-icon"><svg width="20" height="20" fill="#3de8b0" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></div>
+        <div><div class="contact-card-label">GitHub</div><div class="contact-card-value">github.com/A96-45</div></div>
       </a>
       <a href="tel:+254758937974" class="contact-card r" data-d="3">
-        <div class="contact-card-icon">
-          <svg width="20" height="20" fill="none" stroke="#3de8b0" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.07 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-        </div>
-        <div>
-          <div class="contact-card-label">Phone</div>
-          <div class="contact-card-value">+254 758 937 974</div>
-        </div>
+        <div class="contact-card-icon"><svg width="20" height="20" fill="none" stroke="#3de8b0" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.07 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <div><div class="contact-card-label">Phone</div><div class="contact-card-value">+254 758 937 974</div></div>
       </a>
     </div>
   </div>
 </section>
-
-<footer>
-  <span>Built by <em>Kelly Melchris</em> · Nairobi, Kenya</span>
-  <span>© 2026</span>
-</footer>
-
+<footer><span>Built by <em>Kelly Melchris</em> · Nairobi, Kenya</span><span>© <span id="year">2026</span></span></footer>
 <script>
-// Nav scroll effect
+// Navigation background on scroll.
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {
   nav.classList.toggle('scrolled', window.scrollY > 40);
 }, { passive: true });
 
-// Scroll reveal
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+// Reveal sections as they enter the viewport.
+const revealObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  });
 }, { threshold: 0.1 });
-document.querySelectorAll('.r').forEach(el => io.observe(el));
+
+document.querySelectorAll('.r').forEach(element => revealObserver.observe(element));
+document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
